@@ -1,2 +1,0 @@
-# ChatMemory safety
-Never access or transmit actual chat histories, bot tokens, database files, exports or private keys during development. Test with synthetic data only. Preserve consent, revocation, per-chat isolation and fail-closed checks. No external inference, telemetry, or cloud storage. Never weaken a sandbox or execute untrusted upstream scripts. Run the security gate and test suite before publication. No deployment without the operator’s explicit approval.

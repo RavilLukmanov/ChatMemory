@@ -1,0 +1,15 @@
+[Unit]
+Description=Local ChatMemory speech input
+
+[Socket]
+ListenStream=/run/chatmemory-asr.sock
+SocketUser=root
+SocketGroup=chatmemory
+SocketMode=0660
+Accept=yes
+MaxConnections=1
+Backlog=1
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

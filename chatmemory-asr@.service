@@ -1,0 +1,43 @@
+[Unit]
+Description=One isolated ChatMemory recording
+CollectMode=inactive-or-failed
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+User=cmrecognizer
+StandardInput=socket
+StandardOutput=socket
+StandardError=null
+RootDirectory=/opt/chatmemory/asr/jail
+MountAPIVFS=no
+BindReadOnlyPaths=/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu /usr/lib64:/lib64
+BindReadOnlyPaths=/opt/chatmemory/asr/worker:/worker /opt/chatmemory/asr/asr:/asr /opt/chatmemory/asr/vad:/vad /usr/bin/printf:/finish
+ExecStart=/worker
+ExecStart=/finish CM-ASR-OK
+TimeoutStartSec=15s
+TimeoutStopSec=1s
+KillMode=control-group
+MemoryMax=208M
+MemorySwapMax=0
+CPUQuota=30%
+TasksMax=6
+LimitCPU=5
+LimitCORE=0
+LimitFSIZE=0
+LimitNOFILE=32
+UMask=0077
+PrivateNetwork=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@network-io @mount @privileged @debug @keyring
+SystemCallErrorNumber=EPERM

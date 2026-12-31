@@ -1,2 +1,0 @@
-# Linux only; macOS uses the platform's CryptoKit via the supplied helper.
-cryptography>=50.0.2,<51; sys_platform != "darwin"
